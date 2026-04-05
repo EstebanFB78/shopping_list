@@ -15,6 +15,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.*
@@ -23,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -35,6 +37,7 @@ import com.estebanfb.shopping_list.utils.SoundType
 import com.estebanfb.shopping_list.utils.sugerenciasPorCategoria
 import com.estebanfb.shopping_list.utils.validarCantidad
 import com.estebanfb.shopping_list.viewmodel.ListaViewModel
+import androidx.compose.material3.TextFieldDefaults
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,16 +73,7 @@ fun ListaDetailScreen(
             listState.animateScrollToItem(productos.lastIndex)
         }
     }
- /*  fun playSound() {
-        val mp = MediaPlayer.create(context, R.raw.agregar_prod) // This will now work correctly// ...
 
-        mp?.apply {
-            setOnCompletionListener {
-                it.release() // 🔥 MUY IMPORTANTE
-            }
-            start()
-        }
-    }*/
     // --- DIÁLOGOS ---
     ProductoDuplicadoDialog(
         showDialog = viewModel.mostrarDialogDuplicado,
@@ -105,6 +99,7 @@ fun ListaDetailScreen(
         topBar = {
             TopAppBar(
                 title = { Text(nombreCategoria) },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Atrás")
@@ -118,17 +113,17 @@ fun ListaDetailScreen(
                         navController.navigate("categorias/$listaId/$tipoLista/$nombreCategoria")
 
                     }) {
-                        Icon (Icons.Filled.Category, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Icon (Icons.Filled.Category, contentDescription = null, )
 
                     }
                     IconButton(onClick = {
                         // Navegar a la pantalla de compras solo para esta categoría
-                        navController.navigate("comprar_categoria/$categoriaId/$tipoLista")
+                        navController.navigate("main")
                     }) {
-                        Icon(Icons.Filled.ShoppingCart, contentDescription = "Ir a comprar", tint = MaterialTheme.colorScheme.primary)
+                        Icon(Icons.Filled.Home, contentDescription = "home",     )
                     }
                     IconButton(onClick = { showSearchDialog = true }) {
-                        Icon(Icons.Default.Search, "Buscar", tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                        Icon(Icons.Default.Search, "Buscar",   )
                     }
 
                 },
@@ -152,7 +147,12 @@ fun ListaDetailScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 8.dp),
-                elevation = CardDefaults.cardElevation(2.dp)
+                elevation = CardDefaults.cardElevation(2.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+
+                )
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text(text = "Agregar producto", style = MaterialTheme.typography.titleMedium)
@@ -168,6 +168,7 @@ fun ListaDetailScreen(
                         ) {
                             TextField(
                                 value = nuevoProducto,
+
                                 onValueChange = {
                                     nuevoProducto = it
                                     expandedProd = it.isNotEmpty()
@@ -176,7 +177,17 @@ fun ListaDetailScreen(
                                 modifier = Modifier
                                     .menuAnchor()
                                     .fillMaxWidth(),
-                                singleLine = true
+                                singleLine = true,
+                                colors = TextFieldDefaults.colors(
+
+                                    unfocusedTextColor = MaterialTheme.colorScheme.primary,
+                                    focusedContainerColor = MaterialTheme.colorScheme.primary,
+                                    unfocusedContainerColor = MaterialTheme.colorScheme.primary,
+                                    cursorColor = MaterialTheme.colorScheme.primary,
+                                    focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                                    unfocusedIndicatorColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                                )
+
                             )
                             ExposedDropdownMenu(
                                 expanded = expandedProd && sugerenciasFiltradas.isNotEmpty(),
@@ -201,28 +212,25 @@ fun ListaDetailScreen(
                             onValueChange = { cantidadProducto = validarCantidad(it) },
                             modifier = Modifier.weight(1f),
                             label = { Text("Cant.") },
-                            singleLine = true
+                            singleLine = true,
+                            colors = TextFieldDefaults.colors(
+
+                                unfocusedTextColor = MaterialTheme.colorScheme.primary,
+                                focusedContainerColor = MaterialTheme.colorScheme.primary,
+                                unfocusedContainerColor = MaterialTheme.colorScheme.primary,
+                                cursorColor = MaterialTheme.colorScheme.primary,
+                                focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                                unfocusedIndicatorColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                            )
+
                         )
 
                         Spacer(modifier = Modifier.width(8.dp))
 
-                    /*    Button(
-                            onClick = {
-                                if (nuevoProducto.isNotBlank()) {
-                                    val cant = if (cantidadProducto.isBlank()) "1" else cantidadProducto
-                                    viewModel.agregarProductoConValidacion(nuevoProducto, cant, categoriaId, nombreCategoria, listaId, productos)
-                                    nuevoProducto = ""
-                                    cantidadProducto = ""
-                                }
-                            },
-                            contentPadding = PaddingValues(0.dp)
-                        ) {
-                            Text("+", style = MaterialTheme.typography.headlineSmall)
-                        }*/
+
                         Button(
                             onClick = {
                                 if (nuevoProducto.isNotBlank()) {
-// llamar aca a la clase pasando le algun parammeto ´po renjempllo 'nuevoProducto'
 
                                     soundManager.play(SoundType.AGREGAR) // 🔊 ← ACÁ agregás el sonido
 
@@ -241,7 +249,8 @@ fun ListaDetailScreen(
                             },
                             contentPadding = PaddingValues(0.dp)
                         ) {
-                            Text("+", style = MaterialTheme.typography.headlineSmall)
+                            Text("+", style = MaterialTheme.typography.headlineSmall,
+                                color = MaterialTheme.colorScheme.onTertiary)
                         }
                     }
                 }
@@ -294,7 +303,7 @@ fun ListaDetailScreen(
                                         cantidadEdicion = producto.quantity
                                         showEditarDialog = true
                                     }) {
-                                        Icon(Icons.Default.Edit, "Editar", tint = MaterialTheme.colorScheme.primary)
+                                        Icon(Icons.Default.Edit, "Editar", tint = Color.Black)
                                     }
                                     IconButton(onClick = { viewModel.borrarProducto(producto) }) {
                                         Icon(Icons.Filled.Delete, "Eliminar", tint = MaterialTheme.colorScheme.error)

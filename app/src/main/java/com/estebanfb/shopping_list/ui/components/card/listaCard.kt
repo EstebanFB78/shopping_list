@@ -44,8 +44,12 @@ fun ListaCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onItemsClick() },
-        // ... resto de colores y elevation ...
-    ) {
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+           contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+    )  {
         Column {
             Row(
                 modifier = Modifier
@@ -86,7 +90,8 @@ fun ListaCard(
                 // 2. LOS ICONOS AHORA TENDRÁN SU ESPACIO ASEGURADO
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = { navController.navigate("comprar/${lista.id}/${lista.tipo}") }) {
-                        Icon(Icons.Filled.ShoppingCart, "Comprar", tint = MaterialTheme.colorScheme.primary)
+                        Icon(Icons.Filled.ShoppingCart, "Comprar", tint =  MaterialTheme.colorScheme.onTertiary
+                        )
                     }
 
                     IconButton(onClick = { expanded = !expanded }) {
@@ -112,6 +117,7 @@ fun ListaCard(
                 visible = expanded,
                 enter = expandVertically(),
                 exit = shrinkVertically()
+
             ) {
                 Column {
 

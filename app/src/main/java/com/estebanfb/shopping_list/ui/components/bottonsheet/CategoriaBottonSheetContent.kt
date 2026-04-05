@@ -58,6 +58,9 @@ fun CategoriasBottomSheetContent(
             "Verdulería",
             "Perfumería",
             "Electro",
+            "Panadería",
+            "Limpieza",
+            "Pastas",
             "Otros"
         )
 
@@ -150,13 +153,7 @@ fun CategoriasBottomSheetContent(
 
                         Row {
 
-                            IconButton(
-                                onClick = {
-                                    navController.navigate("comprar_categoria/${categoria.id}/$tipoLista")
-                                }
-                            ) {
-                                Icon(Icons.Filled.ShoppingCart, contentDescription = "Comprar")
-                            }
+
 
                             IconButton(
                                 onClick = {

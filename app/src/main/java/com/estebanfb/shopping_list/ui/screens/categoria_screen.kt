@@ -18,6 +18,7 @@ import com.estebanfb.shopping_list.ui.components.dialog.NuevoElementoDialog
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Card
@@ -59,6 +60,9 @@ fun CategoriasScreen(
             "Verdulería",
             "Perfumería",
             "Electro",
+            "panadería",
+            "Limpieza",
+            "Pastas",
             "Otros"
         )
 
@@ -98,8 +102,16 @@ fun CategoriasScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Categorias De \n $tipoLista") }
-
+                title = { Text("Categorias De \n $tipoLista") },
+                colors= TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+             actions = {
+                 IconButton(onClick = {
+                     // Navegar a la pantalla de compras solo para esta categoría
+                     navController.navigate("main")
+                 }) {
+                     Icon(Icons.Filled.Home, contentDescription = "home",)
+                 }
+             }
             )
 
 
@@ -147,11 +159,8 @@ fun CategoriasScreen(
                         Row {
                             Text("${categoria.name}", modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                             // 🛒 Botón de Comprar (necesita el tipoLista)
-                            IconButton(onClick = {
-                                navController.navigate("comprar_categoria/${categoria.id}/$tipoLista")
-                            }) {
-                                Icon(Icons.Filled.ShoppingCart, "Comprar", tint = MaterialTheme.colorScheme.primary)
-                            }
+
+
   IconButton(onClick = {
                                 navController.navigate("detail/$listaId/${categoria.id}/${categoria.name.replace(" ", "_")}/$tipoLista")
                             }) {

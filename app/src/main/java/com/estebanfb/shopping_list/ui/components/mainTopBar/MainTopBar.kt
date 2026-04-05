@@ -39,7 +39,7 @@ fun MainTopAppBar(
     // 0 = Expandido, 1 = Colapsado
     val fraction = scrollBehavior.state.collapsedFraction
     val inverseFraction = 1f - fraction
-var context = LocalContext.current
+    val context = LocalContext.current
     val soundManager = remember { SoundManager(context) }
     var showFilterMenu by remember { mutableStateOf(false) }
     var showDashboardMenu by remember { mutableStateOf(false) }

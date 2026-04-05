@@ -12,22 +12,33 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = DarkGreenPrimary,
+    onPrimary = OnBrightGreen,
+    primaryContainer = BrightGreen,
+    onPrimaryContainer = OnBrightGreen,
+    secondary = DarkGreenSecondary,
+    tertiary = DarkGreenTertiary
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    // Los botones (primary) serán verde claro
+    primary = LightGreen, 
+    onPrimary = OnLightGreen,
+    
+    // La Top Bar (primaryContainer) será verde brillante
+    primaryContainer = BrightGreen,
+    onPrimaryContainer = OnBrightGreen,
+    
+    secondary = LightGreen,
+    onSecondary = OnLightGreen,
+    tertiary = DarkGreenTertiary,
+    onTertiary = LightMagenta40,
+    onError = PowerRed
+
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
     surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
     onBackground = Color(0xFF1C1B1F),
     onSurface = Color(0xFF1C1B1F),
     */
@@ -36,8 +47,8 @@ private val LightColorScheme = lightColorScheme(
 @Composable
 fun Shopping_listTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // Forzamos false para que se aplique nuestra paleta personalizada
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {

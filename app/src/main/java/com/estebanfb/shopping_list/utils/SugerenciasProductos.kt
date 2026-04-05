@@ -3,6 +3,7 @@ package com.estebanfb.shopping_list.utils
 fun sugerenciasPorCategoria(nombreCategoria: String): List<String> {
 
     return when (nombreCategoria.lowercase()) {
+// agregue pastas, panaderia y limpieza
 
 
         "lácteos", "lacteos" -> listOf(
@@ -14,14 +15,54 @@ fun sugerenciasPorCategoria(nombreCategoria: String): List<String> {
             "🍯 Dulce de leche", "🍮 Flan", "🍮 Gelatina", "🍮 Postre lácteo"
         )
 
+        "pastas",  -> listOf(
+            "🥟 Tapas de empanadas",
+            "🥮 Tapas de pascualina",
+            "🍝 Fideos frescos",
+            "🍝 Ravioles",
+            "🍝 Ñoquis",
+            "🍝 Tallarines",
+            "🍝 Lasagna",
+            "🍝 Sorrentinos",
+            "🍝 Capeletis"
+        )
+
+
         "almacén", "almacen" -> listOf(
             "🍚 Arroz", "🍝 Fideos", "🌾 Harina", "🌾 Harina integral",
             "🍬 Azúcar", "🍬 Azúcar mascabo", "🧂 Sal", "🧂 Pimienta",
             "🫒 Aceite", "🍶 Vinagre", "🍅 Salsa de tomate",
             "🍅 Puré de tomate", "🫘 Lentejas", "🫘 Garbanzos",
             "🫘 Porotos", "🐟 Atún", "🥫 Mayonesa", "🥫 Mostaza",
-            "🥫 Ketchup", "🍲 Caldo en cubos"
+            "🥫 Ketchup", "🍲 Caldo en cubos",  "🧉 Mate cocido", "🧉 Yerba mate",
+            "🍵 Té negro", "🍵 Té verde", "🍵 Té de hierbas",
+            "☕ Café molido", "☕ Café instantáneo", "☕ Café en cápsulas",
+            "🍫 Cacao en polvo", "🥛 Chocolatada en polvo",
+            "🧂 Orégano", "🧂 Provenzal", "🧂 Condimento para pizza",
+            "🧂 Ají molido", "🧂 Pimentón", "🧂 Curry",
+            "🧂 Comino", "🧂 Pimienta negra", "🧂 Sal fina", "🧂 Sal gruesa",
+            "🥣 Copos de maíz", "🥣 Avena", "🥣 Granola",
+            "🥣 Cereal de chocolate", "🥣 Cereal multifruta",
+            "🍯 Miel", "🍯 Edulcorante líquido", "🍯 Edulcorante en polvo",
+            "🍪 Galletitas dulces", "🍪 Galletitas saladas",
+            "🍪 Bizcochos", "🍪 Masitas", "🍪 Crackers",
+            "🍓 Mermelada de frutilla", "🍑 Mermelada de durazno",
+            "🍇 Mermelada de uva", "🍒 Mermelada de frutos rojos",
+            "🍯 Dulce de membrillo", "🍯 Dulce de batata"
         )
+        "panadería" -> listOf(
+            "🍞 Pan lactal grande", "🍞 Pan lactal chico",
+            "🥖 Pan francés", "🥖 Pan casero",
+            "🌭 Pan de pancho", "🍔 Pan de hamburguesa",
+            "🥐 Medialunas", "🥯 Bagel"
+        )
+        "limpieza" -> listOf(
+            "🧹 Limpiador de pisos", "🧴 Desodorante de piso",
+            "🧴 Trapó de piso", "🧽 Esponja",
+            "🧴 Lavandina", "🧴 Detergente",
+            "🧴 Limpiavidrios", "🧴 Limpiador multiuso"
+        )
+
 
         "bebidas" -> listOf(
             "💧 Agua mineral", "💧 Agua con gas", "🥤 Agua saborizada",
@@ -30,7 +71,7 @@ fun sugerenciasPorCategoria(nombreCategoria: String): List<String> {
             "🧃 Jugo en polvo", "🍺 Cerveza",
             "🍷 Vino tinto", "🍷 Vino blanco",
             "🍾 Sidra", "⚡ Energizante",
-            "🥤 Isotónica", "🥤 Soda",
+            "🥤 Tónica", "🥤 Soda",
             "🧋 Té frío", "☕ Café frío",
             "🥤 Batido", "🥛 Leche chocolatada",
             "🥛 Bebida vegetal"
@@ -68,11 +109,13 @@ fun sugerenciasPorCategoria(nombreCategoria: String): List<String> {
             "🧴 Crema facial", "🪥 Pasta dental",
             "🪥 Cepillo de dientes", "🧴 Enjuague bucal",
             "🧻 Papel higiénico", "🧻 Toallitas húmedas",
-            "🩸 Toallas femeninas", "🩸 Tampones",
-            "🧴 Algodón", "🧴 Alcohol",
+            "🌸 Toallas femeninas",  "🌸 Tampones",
+            "☁️ Algodón", "🧴 Alcohol",
             "🧴 Gel antibacterial",
+            "🧴 Gel",
             "🌸 Perfume", "🪒 Crema de afeitar",
-            "🪒 Máquina de afeitar"
+            "🪒 Máquina de afeitar",
+            "☁️  Hisopos"
         )
 
         "electro" -> listOf(
@@ -97,7 +140,7 @@ fun sugerenciasPorCategoria(nombreCategoria: String): List<String> {
             "💊 Naproxeno", "🤧 Antigripal",
             "💊 Pastillas garganta",
             "💉 Spray garganta",
-            "🧴 Gel antiinflamatorio",
+                       "🧴 Gel antiinflamatorio",
             "🧴 Crema antiinflamatoria",
             "🧒 Analgésico infantil",
             "🧒 Paracetamol infantil",
@@ -114,7 +157,7 @@ fun sugerenciasPorCategoria(nombreCategoria: String): List<String> {
         "higiene" -> listOf(
             "🧴 Alcohol", "🧴 Alcohol en gel",
             "🧻 Algodón", "🩹 Gasas",
-            "🩹 Curitas", "🧴 Agua oxigenada",
+            "🩹 Apósito adhesivo", "🧴 Agua oxigenada",
             "🧴 Desinfectante", "🧼 Jabón antibacterial",
             "🧻 Toallitas húmedas",
             "🌡 Termómetro",
@@ -126,7 +169,9 @@ fun sugerenciasPorCategoria(nombreCategoria: String): List<String> {
             "🧴 Desinfectante manos",
             "🩹 Gasas estériles",
             "🩹 Cinta médica",
-            "🩸 Toallas sanitarias"
+            "🩸 Toallas sanitarias",
+            "☁️ Algodón",
+            "☁️  Hisopos"
         )
 
         "ortopedia" -> listOf(
